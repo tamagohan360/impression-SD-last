@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="服の印象に関するSD法アンケート">
+  <title>服の印象アンケート</title>
+  <link rel="stylesheet" href="style.css?v=groups1">
+</head>
+<body>
+  <main class="shell">
+    <header class="site-header">
+      <h1>服の印象アンケート</h1>
+      <p class="lead">表示された服の印象について、直感に近いものを選んでください。</p>
+    </header>
+
+    <section id="loadingPanel" class="panel center">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loadingText">アンケートを準備しています…</p>
+    </section>
+
+    <section id="errorPanel" class="panel hidden" role="alert">
+      <h2>アンケートを開始できません</h2>
+      <p id="errorText"></p>
+      <p class="small">設定を確認するか、研究担当者にお問い合わせください。</p>
+      <button id="retryButton" class="button secondary" type="button">もう一度試す</button>
+    </section>
+
+    <section id="introPanel" class="panel hidden">
+      <fieldset id="groupPicker">
+        <legend>グループを選んでください</legend>
+        <p class="group-help">案内を受けた番号を1つ選んでください。グループごとに評価する画像が決まっています。</p>
+        <div id="groupOptions" class="group-options"></div>
+      </fieldset>
+      <h2 id="resumeLabel" class="hidden"></h2>
+      <p class="instructions-text">服の画像を20枚、1枚ずつ表示します。それぞれの画像について、9項目を6段階で評価してください。</p>
+      <p class="small">回答は1枚ごとに保存されます。同じ端末とブラウザで、開始から48時間以内なら途中から再開できます。</p>
+      <button id="startButton" class="button primary" type="button" disabled>アンケートを開始する</button>
+    </section>
+
+    <section id="surveyPanel" class="hidden">
+      <div class="progress-block">
+        <div class="progress-label">
+          <span id="questionCounter">1 / 20 問</span>
+          <span id="answeredCounter">送信済み 0 / 20</span>
+        </div>
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+      </div>
+
+      <article class="panel question-panel">
+        <div class="question-heading">
+          <div>
+            <span class="tag" id="activeGroup">評価する画像</span>
+            <h2 id="imageHeading">画像 1</h2>
+          </div>
+          <span id="categoryLabel" class="category-label"></span>
+        </div>
+        <div class="image-stage">
+          <img id="surveyImage" alt="評価対象の服画像">
+          <button id="retryImage" type="button" class="button secondary hidden">画像をもう一度読み込む</button>
+        </div>
+        <p class="prompt">各項目で1つ選んでください。1は左の言葉、6は右の言葉に最も近い評価です。</p>
+        <p id="selectionCount" class="selection-count" aria-live="polite"></p>
+        <div id="sdQuestions" class="sd-questions"></div>
+        <p id="validationMessage" class="validation hidden" role="alert"></p>
+      </article>
+
+      <nav class="survey-nav" aria-label="アンケート操作">
+        <button id="submitButton" class="button primary" type="button">回答を送信して次へ</button>
+      </nav>
+      <p class="footnote">各画像の回答は送信後すぐに保存されます。送信中はページを閉じずにお待ちください。</p>
+    </section>
+
+    <section id="completePanel" class="panel center hidden">
+      <div class="complete-mark" aria-hidden="true">✓</div>
+      <h2>ご回答ありがとうございました</h2>
+      <p>20枚分すべての回答が保存されました。</p>
+      <p id="completionId" class="small"></p>
+    </section>
+
+    <footer>服の印象に関する研究アンケート</footer>
+  </main>
+  <script src="config.js?v=groups1"></script>
+  <script src="app.js?v=groups1"></script>
+</body>
+</html>
